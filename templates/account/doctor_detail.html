@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ doctor }}{% endblock %}
+
+{% block content %}
+<h1>{{ doctor }}</h1>
+<ul>
+    <li><strong>Username:</strong> {{ doctor.username }}</li>
+    <li><strong>First Name:</strong> {{ doctor.first_name }}</li>
+    <li><strong>Last Name:</strong> {{ doctor.last_name }}</li>
+    <li><strong>Email:</strong> {{ doctor.email }}</li>
+    <li><strong>License Number:</strong> {{ doctor.license_number }}</li>
+    <li><strong>Phone:</strong> {{ doctor.phone }}</li>
+    <li><strong>Specialties:</strong> {{ doctor.specialities.all|join:", "|default:"-" }}</li>
+</ul>
+<p>
+    <a href="{% url 'doctor_update' doctor.pk %}">Edit</a> |
+    <a href="{% url 'doctor_delete' doctor.pk %}">Delete</a> |
+    <a href="{% url 'doctor_list' %}">Back to list</a>
+</p>
+{% endblock %}

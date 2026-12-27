@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Medical Management{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        nav { display: flex; gap: 1rem; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid #ddd; }
+        nav a { text-decoration: none; color: #0b5ed7; font-weight: 500; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; }
+        th { background: #f8f9fa; }
+        .actions a { margin-right: 0.5rem; }
+        form p { margin-bottom: 0.75rem; }
+        label { display: block; font-weight: 500; margin-bottom: 0.25rem; }
+        input, select, textarea { padding: 0.4rem; width: 100%; max-width: 400px; box-sizing: border-box; }
+        button { padding: 0.5rem 1rem; cursor: pointer; }
+        .errorlist { color: #b02a37; padding-left: 1.25rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'specialty_list' %}">Specialties</a>
+        <a href="{% url 'doctor_list' %}">Doctors</a>
+        <a href="{% url 'patient_list' %}">Patients</a>
+        <a href="{% url 'appointment_list' %}">Appointments</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

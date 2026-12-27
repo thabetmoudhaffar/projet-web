@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctors{% endblock %}
+
+{% block content %}
+<h1>Doctors</h1>
+<p><a href="{% url 'doctor_create' %}">+ Add Doctor</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>License Number</th>
+            <th>Phone</th>
+            <th>Specialties</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.username }}</td>
+            <td>{{ doctor.get_full_name }}</td>
+            <td>{{ doctor.email }}</td>
+            <td>{{ doctor.license_number }}</td>
+            <td>{{ doctor.phone }}</td>
+            <td>{{ doctor.specialities.all|join:", " }}</td>
+            <td class="actions">
+                <a href="{% url 'doctor_detail' doctor.pk %}">View</a>
+                <a href="{% url 'doctor_update' doctor.pk %}">Edit</a>
+                <a href="{% url 'doctor_delete' doctor.pk %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No doctors found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Specialties{% endblock %}
+
+{% block content %}
+<h1>Specialties</h1>
+<p><a href="{% url 'specialty_create' %}">+ Add Specialty</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for specialty in specialties %}
+        <tr>
+            <td>{{ specialty.id }}</td>
+            <td>{{ specialty.name }}</td>
+            <td class="actions">
+                <a href="{% url 'specialty_update' specialty.pk %}">Edit</a>
+                <a href="{% url 'specialty_delete' specialty.pk %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No specialties found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
